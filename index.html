@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: a pool after dark. Deep water canvas, a live caustic-light hero, mosaic-tile accents, glass panels. One aqua accent, one warm coping-stone tone. */
+/* Layout: a pool after dark. Deep water canvas, a real pool photo hero with hotspot labels, glass panels. One aqua accent, one warm coping-stone tone. */
 :root{
   color-scheme:dark;
   --deep:#04131C;        /* water at night */
@@ -71,6 +71,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--aqua-2);outline-offset:3px}
 .nav .btn{min-height:44px}
+.hdr-cta{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);text-decoration:none;font-weight:600;font-size:.92rem;font-variant-numeric:tabular-nums}
 
 /* hero */
 .hero{position:relative;padding-block:clamp(48px,7vw,84px) 0;overflow:hidden}
@@ -82,18 +84,19 @@ h1{font-size:clamp(2.7rem,6.4vw,5.4rem)}
 .g{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 1rem/1 var(--body);color:#4285F4}
 .stars{color:var(--stone);letter-spacing:2px}
 
-.pool{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:34px;padding:16px;background:
-  repeating-linear-gradient(90deg,rgba(233,217,191,.16) 0 18px,rgba(233,217,191,.08) 18px 19px),
-  repeating-linear-gradient(0deg,rgba(233,217,191,.16) 0 18px,rgba(233,217,191,.08) 18px 19px),#2B2620;
-  box-shadow:0 40px 90px -30px rgba(0,0,0,.8),inset 0 0 0 1px rgba(233,217,191,.25)}
-.water{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1BB4C9,#0B6F8C 55%,#07475E);box-shadow:inset 0 0 0 6px rgba(255,255,255,.08),inset 0 18px 40px rgba(0,0,0,.35)}
-.water::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 38px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 38px);pointer-events:none}
-#caustic{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.9}
+.pool{position:relative;aspect-ratio:4/5;width:100%;border-radius:30px;overflow:visible}
+.pool .ph{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:#0B4F63;box-shadow:0 40px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(190,240,255,.18)}
+.pool img{width:100%;height:100%;object-fit:cover}
+.pool .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,19,28,0) 55%,rgba(4,19,28,.55));pointer-events:none}
+.hs{position:absolute;display:flex;align-items:center;gap:8px;font:500 .64rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#fff;white-space:nowrap;z-index:2}
+.hs i{width:12px;height:12px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px rgba(63,216,230,.25),0 0 14px var(--aqua);flex:none}
+.hs span{padding:6px 9px;border-radius:8px;background:rgba(4,19,28,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.h1s{top:43%;left:24%}.h2s{top:49%;right:12%;flex-direction:row-reverse}.h3s{top:71%;left:44%}
+.illus{position:absolute;left:14px;bottom:14px;z-index:2;font:500 .6rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);padding:6px 8px;border-radius:6px;background:rgba(4,19,28,.45)}
 .chip{position:absolute;display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:16px;background:rgba(4,19,28,.55);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.18);font-size:.86rem;font-weight:600;white-space:nowrap}
 .chip small{display:block;font-weight:400;color:var(--ink-2);font-size:.75rem}
 .chip .dot{width:9px;height:9px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
-.c1{top:9%;left:-6%}.c2{bottom:12%;right:-5%}.c3{bottom:32%;left:-8%}
-.depth{position:absolute;top:22px;right:22px;font:500 .66rem/1.5 var(--mono);letter-spacing:.16em;color:rgba(255,255,255,.75);text-align:right}
+.c1{top:7%;left:-7%;z-index:3}.c2{bottom:9%;right:-6%;z-index:3}.c3{display:none}
 
 /* facts bar */
 .facts{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
@@ -103,6 +106,12 @@ h1{font-size:clamp(2.7rem,6.4vw,5.4rem)}
 .fact b{display:block;font:400 1.6rem/1.1 var(--serif);color:var(--ink)}
 .fact span{font:500 .66rem/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
 
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.wcard{padding:28px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(63,216,230,.06),transparent 60%)}
+.wcard .ic{font:500 .8rem/1 var(--mono);letter-spacing:.2em;color:var(--aqua);margin-bottom:22px}
+.wcard h3{margin-bottom:8px}
+.wcard p{color:var(--ink-2);font-size:.95rem}
 /* services bento */
 .head{display:grid;gap:16px;margin-bottom:40px}
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
@@ -176,6 +185,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 120px;color:var(--ink
 }
 @media (max-width:980px){
   .links{display:none}
+  .pill{display:none}
   .hero-grid,.cta-grid,.split{grid-template-columns:1fr}
   .pool{width:100%;max-width:520px;aspect-ratio:1/1;margin-inline:auto}
   .c1{left:2%}.c2{right:2%}.c3{left:2%}
@@ -184,16 +194,16 @@ footer{border-top:1px solid var(--line);padding-block:44px 120px;color:var(--ink
   .facts .wrap{grid-template-columns:repeat(2,1fr)}
   .fact:nth-child(3){border-left:0;padding-left:0}
   .fact{padding:20px 16px}
-  .steps{grid-template-columns:1fr}
+  .steps,.why{grid-template-columns:1fr}
   .foot{grid-template-columns:1fr 1fr}
 }
 @media (max-width:600px){
-  .nav .btn{display:none}
+  .hdr-cta{display:none}
   .bento{grid-template-columns:1fr}
   .row2{grid-template-columns:1fr}
   .mbar{display:flex}
   .chip{font-size:.78rem;padding:9px 12px}
-  .c3{display:none}
+  .c3,.hs{display:none}
   .foot{grid-template-columns:1fr}
   .strip .wrap span:last-child{display:none}
 }
@@ -204,8 +214,8 @@ footer{border-top:1px solid var(--line);padding-block:44px 120px;color:var(--ink
 
 <header><div class="wrap nav">
   <a class="brand" href="#top" aria-label="Zowie Pools and Construction, home"><span class="mark">Z</span><span><b>Zowie Pools</b><small>&amp; Construction · Centurion</small></span></a>
-  <nav class="links" aria-label="Main"><a href="#services">Services</a><a href="#process">How we work</a><a href="#areas">Areas</a><a href="#faq">FAQ</a><a href="#quote">Quote</a></nav>
-  <a class="btn aq" href="#quote">Free quote <span class="arr" aria-hidden="true">→</span></a>
+  <nav class="links" aria-label="Main"><a href="#why">Why us</a><a href="#services">Services</a><a href="#process">How we work</a><a href="#areas">Areas</a><a href="#faq">FAQ</a><a href="#quote">Quote</a></nav>
+  <div class="hdr-cta"><a class="pill" href="tel:+27728509024">072 850 9024</a><a class="btn aq" href="#quote">Free quote <span class="arr" aria-hidden="true">→</span></a></div>
 </div></header>
 
 <main id="top">
@@ -221,11 +231,14 @@ footer{border-top:1px solid var(--line);padding-block:44px 120px;color:var(--ink
       </div>
       <div class="proof"><span class="g" aria-hidden="true">G</span><span><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google · "Great price"</span></div>
     </div>
-    <div class="pool" aria-label="Illustration of a pool seen from above, with light moving on the water">
-      <div class="water"><canvas id="caustic" aria-hidden="true"></canvas><div class="depth">SHALLOW END<br>1.2 M</div></div>
+    <div class="pool">
+      <div class="ph"><img src="img/pool-hero.jpg" alt="Swimming pool at dusk with a mosaic tile band, underwater lights and sandstone coping in a garden with aloes" width="1024" height="1280" fetchpriority="high"></div>
+      <div class="hs h1s"><i></i><span>Mosaic tile band</span></div>
+      <div class="hs h2s"><i></i><span>Underwater lights</span></div>
+      <div class="hs h3s"><i></i><span>Sandstone coping</span></div>
+      <span class="illus">Illustration · your own pools go here</span>
       <div class="chip c1"><span class="dot"></span><span>New pools &amp; renovations<small>Built in Centurion</small></span></div>
-      <div class="chip c3"><span class="dot"></span><span>Pool covers<small>From R8,900</small></span></div>
-      <div class="chip c2"><span class="dot"></span><span>Free quote<small>Reply on WhatsApp</small></span></div>
+      <div class="chip c2"><span class="dot"></span><span>Pool covers<small>From R8,900</small></span></div>
     </div>
   </div>
 </div>
@@ -236,6 +249,15 @@ footer{border-top:1px solid var(--line);padding-block:44px 120px;color:var(--ink
   <div class="fact"><b>Maintenance</b><span>Cleaning &amp; care</span></div>
 </div></div>
 </section>
+
+<section id="why" style="padding-bottom:0"><div class="wrap">
+  <div class="head rv"><div class="eyebrow">Why Zowie</div><h2>One team, start to <em>swim.</em></h2></div>
+  <div class="why">
+    <div class="wcard rv"><div class="ic" aria-hidden="true">01</div><h3>Build and look after</h3><p>The team that builds or renovates your pool can also clean and maintain it, so nothing falls between contractors.</p></div>
+    <div class="wcard rv"><div class="ic" aria-hidden="true">02</div><h3>Clear price first</h3><p>You get a quote before any work starts. Our one Google review so far says it plainly: "Great price."</p></div>
+    <div class="wcard rv"><div class="ic" aria-hidden="true">03</div><h3>Local to Centurion</h3><p>Based in Clubview, working across Centurion, Pretoria and Gauteng. Easy to reach on WhatsApp.</p></div>
+  </div>
+</div></section>
 
 <section id="services"><div class="wrap">
   <div class="head rv"><div class="eyebrow">What we do</div><h2>Everything your pool <em>needs</em>, from one team.</h2><p class="lede">Build it, fix it, keep it clean. You deal with the same people the whole way through.</p></div>
@@ -335,32 +357,6 @@ document.getElementById('qform').addEventListener('submit',function(ev){
   var t='Hi Zowie Pools, my name is '+name+(f.suburb.value.trim()?' from '+f.suburb.value.trim():'')+'. I need: '+f.service.value+'.'+(f.message.value.trim()?' '+f.message.value.trim():'');
   location.href='https://wa.me/27728509024?text='+encodeURIComponent(t);
 });
-// caustic light on the water (one signature effect)
-(function(){
-  var c=document.getElementById('caustic'); if(!c||!c.getContext) return;
-  var x=c.getContext('2d'), w, h, dpr=Math.min(window.devicePixelRatio||1,2);
-  function size(){var r=c.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
-  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function draw(t){
-    x.clearRect(0,0,w,h); x.lineWidth=1.6; x.lineCap='round';
-    for(var k=0;k<3;k++){
-      x.strokeStyle='rgba(200,250,255,'+(0.16+k*0.06)+')';
-      var step=26+k*9;
-      for(var yy=-20;yy<h+20;yy+=step){
-        x.beginPath();
-        for(var xx=-10;xx<=w+10;xx+=8){
-          var y=yy+Math.sin(xx*0.035+t*0.0009*(k+1)+yy*0.05)*7+Math.sin(xx*0.012-t*0.0006+k)*9;
-          if(xx<=-10)x.moveTo(xx,y);else x.lineTo(xx,y);
-        }
-        x.stroke();
-      }
-    }
-  }
-  size(); window.addEventListener('resize',function(){size();if(still)draw(0)});
-  if(still){draw(0);return;}
-  var vis=true; if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c);}
-  (function loop(t){if(vis)draw(t);requestAnimationFrame(loop)})(0);
-})();
 </script>
 </body>
 </html>
